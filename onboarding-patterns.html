@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onboarding Design Patterns — Lazyweb Research</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #181b22;
+    --card-2: #1f232c;
+    --text: #e6e9ef;
+    --muted: #9aa3b2;
+    --accent: #6ee7b7;
+    --accent-2: #60a5fa;
+    --warn: #f59e0b;
+    --border: #2a2f3a;
+    --code-bg: #11141a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 48px 24px 80px; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 40px; }
+  .eyebrow { color: var(--accent); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+  h1 { font-size: 38px; line-height: 1.15; margin: 12px 0 10px; }
+  .sub { color: var(--muted); font-size: 16px; max-width: 70ch; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 18px; }
+  .flows-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px;
+  }
+  .chip {
+    background: var(--card-2); border: 1px solid var(--border); color: var(--text);
+    padding: 5px 12px; border-radius: 999px; font-size: 13px;
+  }
+  h2 {
+    font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-2);
+    margin: 48px 0 18px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 30px; } }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px 22px 20px; position: relative;
+  }
+  .card .num {
+    font-size: 12px; font-weight: 700; color: var(--bg); background: var(--accent);
+    width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center;
+    justify-content: center; margin-bottom: 12px;
+  }
+  .card.hot { border-color: #2f5b48; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0 0 12px; color: var(--text); font-size: 15px; }
+  .who { color: var(--muted); font-size: 13px; }
+  .who b { color: var(--text); font-weight: 600; }
+  code {
+    background: var(--code-bg); border: 1px solid var(--border); color: var(--accent);
+    padding: 1px 6px; border-radius: 5px; font-size: 12.5px;
+    font-family: "SF Mono", ui-monospace, "Cascadia Code", Menlo, monospace;
+  }
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 14.5px; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  tr:last-child td { border-bottom: none; }
+  .toolkit { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .callout {
+    border-radius: 14px; padding: 20px 22px; margin-top: 18px; font-size: 15px;
+    background: rgba(245, 158, 11, .08); border: 1px solid rgba(245, 158, 11, .35);
+  }
+  .callout .tag { color: var(--warn); font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: .08em; }
+  .tieback {
+    border-radius: 14px; padding: 22px; margin-top: 18px;
+    background: linear-gradient(135deg, rgba(110,231,183,.10), rgba(96,165,250,.08));
+    border: 1px solid #2f4858;
+  }
+  .tieback .tag { color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: .08em; }
+  footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  a { color: var(--accent-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Lazyweb Research</div>
+    <h1>Onboarding Design Patterns</h1>
+    <p class="sub">Patterns mined from 10 real, end-to-end onboarding flows captured in Lazyweb's screenshot corpus. Each pattern is grounded in the exact screen sequence of the apps cited.</p>
+    <div class="flows-bar">
+      <span class="chip">Fubo</span>
+      <span class="chip">Fitbod</span>
+      <span class="chip">I Am Sober</span>
+      <span class="chip">Finch</span>
+      <span class="chip">BetterMe</span>
+      <span class="chip">Meitu</span>
+      <span class="chip">Cal AI</span>
+      <span class="chip">Halide</span>
+      <span class="chip">Ask AI</span>
+      <span class="chip">Opal</span>
+    </div>
+    <div class="meta">Prepared 2026-06-06 &middot; Source: <code>lazyweb_get_flows</code> &middot; 10 flows analyzed</div>
+  </header>
+
+  <h2>The standout patterns</h2>
+  <div class="grid">
+    <div class="card hot">
+      <span class="num">1</span>
+      <h3>Quiz → "building your plan" → paywall</h3>
+      <p>The dominant money flow. A long branching quiz makes users invest effort, a faux-computation screen dramatizes a <em>generated</em> plan, then the paywall lands at peak perceived value.</p>
+      <p class="who"><b>BetterMe</b> (~38 steps): quiz → <code>info-creating-plan</code> → <code>info-plan-ready</code> → <code>paywall</code>. <b>Cal AI</b> &amp; <b>Fitbod</b> run lighter versions.</p>
+    </div>
+    <div class="card hot">
+      <span class="num">2</span>
+      <h3>Delayed signup (account creation LAST)</h3>
+      <p>Extract all the value, <em>then</em> ask for an account. Drastically reduces auth-friction drop-off.</p>
+      <p class="who"><b>Cal AI</b>: 27 screens of payoff, then <code>signup-chooser</code> → <code>google-oauth-consent</code> dead last. <b>BetterMe</b> allows a guest path up front.</p>
+    </div>
+    <div class="card hot">
+      <span class="num">3</span>
+      <h3>Value-framed permission pre-prompt</h3>
+      <p>A branded explainer primes the user right before the native, one-shot OS sheet — protecting the grant.</p>
+      <p class="who"><b>Cal AI</b> pairs <code>info-applehealth</code> directly with <code>os-health-access</code>. Recurs before notification/ATT prompts in <b>I Am Sober</b> &amp; <b>Fitbod</b>.</p>
+    </div>
+    <div class="card hot">
+      <span class="num">4</span>
+      <h3>Identity &amp; commitment-device questions</h3>
+      <p>Behavior-change apps ask about self-concept and pledges, not just data — turning onboarding itself into the intervention.</p>
+      <p class="who"><b>I Am Sober</b>: <code>q-identity</code>, <code>q-remind-why</code>, <code>q-pledge-times</code>, <code>q-milestone</code>.</p>
+    </div>
+    <div class="card hot">
+      <span class="num">5</span>
+      <h3>Warm/playful first interaction</h3>
+      <p>Open with a fun, low-stakes choice to create emotional buy-in before any form.</p>
+      <p class="who"><b>Finch</b> opens by hatching a virtual pet (<code>egg-picker</code>); the 8-step flow ends at <code>home</code> with <em>no paywall</em> — attachment-first monetization.</p>
+    </div>
+    <div class="card hot">
+      <span class="num">6</span>
+      <h3>Manufactured urgency via real-world anchor</h3>
+      <p>Tie the plan to a real deadline and a chosen pace, so the offer feels time-sensitive right before the ask.</p>
+      <p class="who"><b>BetterMe</b>: <code>q-event</code> + <code>q-eventdate</code> (wedding/vacation) and <code>q-speed</code> immediately before <code>paywall</code>.</p>
+    </div>
+  </div>
+
+  <h2>The supporting toolkit</h2>
+  <div class="toolkit">
+    <table>
+      <thead>
+        <tr><th>Pattern</th><th>Who does it</th><th>Screen</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Plan summary recap</b> before the ask</td><td>BetterMe, I Am Sober, Cal AI</td><td><code>info-summary</code></td></tr>
+        <tr><td><b>Streak / flame reveal</b> as emotional climax</td><td>Opal, Finch</td><td><code>after-flame</code> → <code>after-streak</code></td></tr>
+        <tr><td><b>Mid-flow social proof</b> (not just store page)</td><td>Cal AI</td><td><code>info-social-proof</code> (placed late)</td></tr>
+        <tr><td><b>Attribution question</b> doubling as analytics</td><td>Fitbod, Cal AI</td><td><code>q-source</code> / <code>attribution</code></td></tr>
+        <tr><td><b>Referral seeding</b> during onboarding</td><td>Cal AI</td><td><code>q-referral</code></td></tr>
+        <tr><td><b>Consent as a full step</b>, not a modal</td><td>I Am Sober, BetterMe, Meitu</td><td><code>consent-privacy</code> / <code>consent-personalize</code></td></tr>
+        <tr><td><b>Pure value-prop carousel</b> (no questions)</td><td>Ask AI, Opal</td><td><code>carousel-2/3/4</code>, <code>gem-2/3</code></td></tr>
+        <tr><td><b>Fast commerce funnel</b> (skip quiz → checkout)</td><td>Fubo</td><td><code>plan-intro</code> → <code>to-checkout</code> → <code>payment-form</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <div class="tag">⚠ Cautionary anti-pattern</div>
+    <p style="margin:8px 0 0;"><b>Meitu</b> fires <code>os-att-prompt</code> and <code>os-notifications</code> almost immediately — permission requests <em>before</em> delivering value. That's exactly what the pre-prompt apps (Cal AI) deliberately avoid.</p>
+  </div>
+
+  <div class="tieback">
+    <div class="tag">↳ Tie-back to the Mill quiz project</div>
+    <p style="margin:8px 0 0;">Patterns <b>1</b>, <b>2</b>, and <b>3</b> are directly portable: a personalization quiz that ends in a generated <em>impact/fit result</em> (your "building your plan" moment), email/account captured <em>after</em> the payoff, and value-framed pre-prompts if you ask for notifications or location.</p>
+  </div>
+
+  <footer>
+    Generated from Lazyweb <code>lazyweb_get_flows</code> research. Flows: Fubo, Fitbod, I Am Sober, Finch, BetterMe, Meitu, Cal AI, Halide, Ask AI, Opal. Patterns derived from each flow's labeled screen sequence.
+  </footer>
+</div>
+</body>
+</html>
